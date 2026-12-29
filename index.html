@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NODEN · Terminal 1</title>
+<style>
+#boot{position:fixed;inset:0;z-index:100;background:#102920;color:white;display:grid;place-content:center;justify-items:center;font:14px Arial,sans-serif;transition:opacity .36s ease-in-out}
+#boot strong{display:flex;align-items:center;font:bold 42px Arial,sans-serif;letter-spacing:-2px;gap:13px;animation:logo-pop .85s ease-in-out both}
+#boot img{width:min(238px,66vw);height:auto}
+#boot progress{appearance:none;border:0;background:#ffffff24;overflow:hidden;width:192px;height:3px;border-radius:5px;margin:28px 0 14px;accent-color:#dcfa66}
+#boot progress::-webkit-progress-bar{background:transparent}
+#boot progress::-webkit-progress-value{background:#dcfa66;transition:width .25s ease}
+#boot label{font-size:13px;color:#d6e5dc}
+#boot.loaded{opacity:0;pointer-events:none}
+#boot button{color:white;border:1px solid white;border-radius:10px;margin-top:16px;background:none}
+@keyframes logo-pop{0%{opacity:0;transform:scale(.65)}65%{opacity:1;transform:scale(1.08)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#boot,#boot strong{animation:none;transition:none}}
+</style><body>
+<div id="boot" role="status"><strong><img src="./noden-logo.svg" width="188" height="46" alt="NODEN"></strong><progress id="load" max="4" value="1"></progress><label for="load">Loading terminal…</label><button hidden>Try again</button></div>
+<header inert><strong><img src="./noden-logo.svg" width="188" height="46" alt="NODEN"></strong><div class="field"><span id="glass"></span><input type="search" autocomplete="off" placeholder="Search terminal" aria-label="Search gates and amenities"><button id="cancel" hidden>Cancel</button></div><small>● &nbsp; Simulation</small><button id="feedback" aria-label="Give feedback" aria-haspopup="dialog" title="Give feedback"></button><button id="help" aria-label="Help"></button></header>
+<div id="invite" hidden><p role="status">Hi! We need your feedback on this demo. Please click <button id="inviteAction" aria-label="Give feedback"></button> to share your suggestions. Thank you!</p><button id="dismiss" aria-label="Dismiss feedback reminder">×</button></div><main inert>
+<aside><div id="tray">
+<button id="handle" aria-label="Expand directory" aria-expanded="false"><i></i></button>
+<section id="explore">
+
+<div id="quick"></div><div id="places" inert>
+<button id="origin"></button>
+<div class="row"><h3 id="heading">Nearby</h3><button id="more">View all</button></div>
+<div id="list"></div></div>
+</section>
+<section id="trip" hidden>
+<div class="row"><small id="mode"></small></div>
+<h2 id="destination"></h2>
+<div id="estimate"></div><div id="transport" hidden><button data-via="lift">Lift</button><button data-via="escalator">Escalator</button></div>
+<button id="correct"></button>
+<div id="controls"><button id="go" class="primary"></button><button id="gps">GPS simulation</button><button id="end">End trip</button></div>
+</section>
+<p id="status" role="status"></p><details id="directions" hidden><summary>Walking directions</summary><ol></ol></details>
+</div></aside>
+<div id="map"><div id="stage"><div id="scene"></div><div id="labels"></div></div><div id="floors" role="group" aria-label="Terminal floors"><button data-level="2" title="Floor 2">F2</button><button data-level="1" title="Floor 1">F1</button></div><div id="crossing" role="status" hidden></div><div id="guide" role="status" aria-atomic="true"></div><button id="moon" aria-label="Night mode"></button><div id="north" aria-label="North up"><b>N</b><span>W</span><i></i><span>E</span><b>S</b></div><div id="zoom"><button title="Zoom in">+</button><button title="Zoom out">−</button><button title="Fit terminal"></button><button title="Follow my position"></button></div><footer>Terminal 1 &nbsp; / &nbsp; Floor 1</footer></div></main>
+
+<dialog aria-labelledby="title"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="title"></h2><div id="content"></div></dialog>
+<script type="module" src="/boot.js"></script></body></html>
